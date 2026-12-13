@@ -1,0 +1,2 @@
+import PublicShell from '@/components/PublicShell';import {Title} from '@/components/ui';import {SimpleApiForm} from '@/components/Forms';
+export default function Page(){return <PublicShell><section className='max-w-4xl mx-auto px-4 py-14'><Title title='Contact Us' sub='Send a support message. In demo mode it will tell you Supabase setup is needed.'/><SimpleApiForm endpoint='/api/support' button='Send Message' fields={[{name:'subject',label:'Subject'},{name:'email',label:'Email',type:'email'},{name:'message',label:'Message',type:'textarea'}]}/></section></PublicShell>}

@@ -1,0 +1,2 @@
+import {NextResponse} from 'next/server';import {requireUser} from '@/lib/server';
+export async function GET(req:Request){const r:any=await requireUser(req);if(r.error)return r.error;const {data:wallet}=await r.admin.from('wallets').select('*').eq('user_id',r.user.id).single();const {data:tx}=await r.admin.from('transactions').select('*').eq('user_id',r.user.id).order('created_at',{ascending:false}).limit(100);return NextResponse.json({wallet:wallet||{available_balance:0,pending_balance:0,total_earned:0,total_withdrawn:0},transactions:tx||[]})}

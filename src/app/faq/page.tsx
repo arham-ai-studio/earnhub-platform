@@ -1,0 +1,2 @@
+import PublicShell from '@/components/PublicShell';import {Card,Title} from '@/components/ui';import {faqs} from '@/lib/demo';
+export default function Page(){return <PublicShell><section className='max-w-4xl mx-auto px-4 py-14'><Title title='Frequently Asked Questions'/><div className='grid gap-3'>{faqs.map(([q,a])=><Card key={q}><h3 className='font-bold'>{q}</h3><p className='text-neutral-600 mt-1'>{a}</p></Card>)}</div></section></PublicShell>}

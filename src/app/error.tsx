@@ -1,0 +1,1 @@
+'use client';export default function Error({reset}:{reset:any}){return <div className='p-10 text-center'><h1 className='text-2xl font-bold text-red-600'>Something went wrong</h1><button onClick={reset} className='mt-4 bg-black text-white px-5 py-2 rounded-xl'>Try again</button></div>}

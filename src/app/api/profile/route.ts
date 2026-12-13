@@ -1,0 +1,2 @@
+import {NextResponse} from 'next/server';import {requireUser,err,isNonEmpty} from '@/lib/server';
+export async function POST(req:Request){const b=await req.json().catch(()=>({}));if(!isNonEmpty(b.fullName,120))return err('Full name required');const r:any=await requireUser(req);if(r.error)return r.error;const {error}=await r.admin.from('profiles').update({full_name:b.fullName,phone:b.phone||null}).eq('id',r.user.id);if(error)return err(error.message,400);return NextResponse.json({message:'Profile saved.'})}

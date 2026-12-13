@@ -1,0 +1,1 @@
+import type {Config} from 'tailwindcss'; const c:Config={content:['./src/**/*.{ts,tsx}'],theme:{extend:{fontFamily:{sans:['Inter','ui-sans-system','system-ui','sans-serif']}}},plugins:[]}; export default c;

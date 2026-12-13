@@ -1,0 +1,14 @@
+import PublicShell from '@/components/PublicShell';import {Card,Btn} from '@/components/ui';import {faqs} from '@/lib/demo';
+const methods=[['Sponsored Tasks','Complete funded advertiser tasks and submit proof for review.'],['Daily Tasks','Admin-created daily tasks with clear rewards and eligibility.'],['Referrals','Invite friends with your unique link and track verified referrals.'],['Watch Ads','Coming only after Monetag approves an incentivized format in writing.']];
+export default function Home(){return <PublicShell>
+<section className='max-w-7xl mx-auto px-4 pt-16 pb-12 text-center'>
+<span className='border border-neutral-300 rounded-full px-4 py-1 text-sm'>All-in-one earning platform</span>
+<h1 className='text-5xl md:text-7xl font-extrabold mt-6'>Turn Your Time Into Rewards</h1>
+<p className='text-lg text-neutral-600 max-w-2xl mx-auto mt-5'>Complete tasks, explore sponsored opportunities, invite friends, and earn rewards with EarnHub.</p>
+<div className='flex justify-center gap-3 mt-8'><Btn href='/register'>Get Started</Btn><Btn href='/login' outline>Login</Btn></div></section>
+<section className='max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-4'>{methods.map(([t,d])=><Card key={t}><h3 className='font-bold text-xl'>{t}</h3><p className='text-neutral-600 mt-2 text-sm'>{d}</p></Card>)}</section>
+<section className='bg-neutral-50 border-y border-neutral-200 mt-16 py-14'><div className='max-w-7xl mx-auto px-4'><h2 className='text-3xl font-extrabold text-center'>How It Works</h2>
+<div className='grid md:grid-cols-3 gap-4 mt-8'>{[['01','Create Account','Register and verify your email.'],['02','Complete Tasks','Pick funded tasks and submit proof.'],['03','Earn & Withdraw','Approved rewards go to your wallet. Withdraw via JazzCash, Easypaisa or bank.']].map(([n,t,d])=><Card key={n} className='bg-white'><span className='bg-black text-white rounded-full px-3 py-1 font-bold'>{n}</span><h3 className='font-bold text-xl mt-4'>{t}</h3><p className='text-neutral-600 mt-2'>{d}</p></Card>)}</div></div></section>
+<section className='max-w-7xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-8 items-center'><div><p className='text-sm font-bold uppercase'>Advertise With Us</p><h2 className='text-4xl font-extrabold mt-2'>Grow With EarnHub Ads</h2><p className='text-neutral-600 mt-4'>Create a campaign, set your budget and reward per completed task, fund it, and pay only for approved completions. Campaigns go live only after funding and admin approval.</p><div className='mt-6'><Btn href='/advertise'>Launch a Campaign</Btn></div></div>
+<div><h2 className='text-2xl font-extrabold mb-4'>Frequently Asked Questions</h2><div className='grid gap-3'>{faqs.map(([q,a])=><Card key={q}><h3 className='font-bold'>{q}</h3><p className='text-neutral-600 text-sm mt-1'>{a}</p></Card>)}</div></div></section>
+</PublicShell>}
