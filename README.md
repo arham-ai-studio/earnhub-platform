@@ -3,7 +3,7 @@
 All-in-one earning platform + advertiser marketplace. Premium white/black UI.
 Stack: Next.js (App Router) + TypeScript + Tailwind CSS + Supabase (Auth/Postgres/Storage) + Vercel-ready.
 
-> Status: LIVE on Vercel (production, free Hobby): https://earnhub-platform-earnhub3.vercel.app — verified 2026-12-13 (homepage + /register + /marketplace 200, Monetag API enabled:false). Supabase project exists (ref lczklhamtikdgzeswrca) but SQL migration + anon/service keys into Vercel env are still pending, so auth/data run in demo mode until then. GitHub repo https://github.com/arham-ai-studio/earnhub-platform (code pushed). Auth is Continue with Google only (Boss order 2026-12-13); Google provider setup in Supabase still pending. Monetag approval pending; Watch Ads disabled. No fake earnings are claimed.
+> Status: LIVE on Vercel (production, free Hobby): https://earnhub-platform-earnhub3.vercel.app . Supabase SQL migration run (16 tables), anon + service-role keys set in Vercel env, Auth Site URL + redirect URLs saved, Google provider ENABLED (Continue with Google only). Google OAuth consent screen is in Testing mode with Boss as sole test user — only test users can Google-login until the OAuth app is published (branding homepage/privacy URLs needed). Monetag site added (ID 3620334, Not verified); `public/sw.js` verification file placed, pending Monetag Verify click + incentivized approval — Watch Ads stays disabled (`NEXT_PUBLIC_MONETAG_ENABLED=false`). GitHub repo https://github.com/arham-ai-studio/earnhub-platform . No fake earnings are claimed.
 
 ## Completed features
 - Public pages: Home ("Turn Your Time Into Rewards"), About, How It Works, Advertise, Contact, FAQ, Login, Register, Forgot/Reset password, Privacy, Terms, Refund, Marketplace.
@@ -19,12 +19,11 @@ Stack: Next.js (App Router) + TypeScript + Tailwind CSS + Supabase (Auth/Postgre
 - Security: RLS policies on all tables, server API validation, rate-limit structure, audit logging, service role key server-only.
 - Tests: vitest unit tests for 9% fee, commission, wallet calc, referral self-check, duplicates, activation guard, role guards.
 
-## Awaiting credentials / approval (not live)
-1. Supabase project (URL + anon key + service role key) and running the migration.
-2. Vercel deploy + domain.
-3. GitHub push (repo `earnhub-platform`).
-4. Monetag: publisher/zone IDs + written confirmation that an incentivized format is approved. Watch Ads stays disabled until then.
-5. Payment gateway / manual funding confirmation for advertiser campaign funding and user payouts (JazzCash/Easypaisa/bank are manual admin-confirmed for now).
+## Pending
+1. Boss Continue-with-Google login test, then admin promotion in DB.
+2. Publish Google OAuth app (branding homepage/privacy URLs) so the public can Google-login; currently Testing mode, test users only.
+3. Monetag: Verify click for site 3620334, then written confirmation that an incentivized format is approved. Watch Ads stays disabled until then.
+4. Payment gateway / manual funding confirmation for advertiser campaign funding and user payouts (JazzCash/Easypaisa/bank are manual admin-confirmed for now).
 
 ## Install & run locally
 ```bash
