@@ -6,20 +6,18 @@ const input='w-full border border-neutral-300 rounded-xl px-4 py-3 bg-white';
 const btn='bg-black text-white px-5 py-3 rounded-xl font-semibold w-full disabled:opacity-50';
 export function AuthForm({mode}:{mode:'login'|'register'|'forgot'|'reset'}){
  const [msg,setMsg]=useState('');const [busy,setBusy]=useState(false);
- async function submit(e:any){e.preventDefault();setBusy(true);const f=new FormData(e.target);const email=String(f.get('email')||'');const password=String(f.get('password')||'');const sb=supabaseBrowser();
-  if(!sb){setMsg('Demo mode: Supabase env vars are not set yet, so login is disabled. See README setup.');setBusy(false);return}
-  try{
-   if(mode==='register'){const role=String(f.get('role')||'user');const {error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+'/login',data:{full_name:String(f.get('name')||''),requested_role:role==='advertiser'?'advertiser':'user'}}});if(error)throw error;setMsg('Check your email to verify your account, then login.')}
-   else if(mode==='forgot'){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/reset-password'});if(error)throw error;setMsg('Password reset email sent if the account exists.')}
-   else if(mode==='reset'){const {error}=await sb.auth.updateUser({password});if(error)throw error;setMsg('Password updated. You can now login.')}
-   else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;location.href='/dashboard'}
-  }catch(err:any){setMsg(err.message||'Something went wrong')}setBusy(false)}
- return <form onSubmit={submit} className='grid gap-4 max-w-md mx-auto bg-neutral-50 border border-neutral-200 rounded-2xl p-6'>
- {mode==='register'&&<><input name='name' required placeholder='Full name' className={input}/><select name='role' className={input}><option value='user'>I want to earn (User)</option><option value='advertiser'>I want to advertise (Advertiser)</option></select></>}
- {mode!=='reset'&&<input name='email' type='email' required placeholder='Email address' className={input}/>}
- {mode!=='forgot'&&<input name='password' type='password' required minLength={8} placeholder='Password (min 8 characters)' className={input}/>}
- <button disabled={busy} className={btn}>{busy?'Please wait…':mode==='login'?'Login':mode==='register'?'Create account':mode==='forgot'?'Send reset email':'Reset password'}</button>
- {msg&&<p className='text-sm bg-white border border-neutral-200 rounded-xl p-3'>{msg}</p>}</form>}
+ async function google(){setBusy(true);const sb=supabaseBrowser();
+  if(!sb){setMsg('Google sign-in setup pending: Supabase keys are not connected yet. Please try again soon.');setBusy(false);return}
+  const role=new URLSearchParams(location.search).get('role');
+  const cb=location.origin+'/auth/callback'+(role==='advertiser'?'?role=advertiser':'');
+  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:cb,queryParams:{prompt:'select_account'}}});
+  if(error){setMsg(error.message||'Google sign-in could not start.');setBusy(false)}}
+ return <div className='grid gap-4 max-w-md mx-auto bg-neutral-50 border border-neutral-200 rounded-2xl p-6'>
+ <p className='text-neutral-600 text-sm'>EarnHub uses Google sign-in only. No password to remember.</p>
+ <button type='button' onClick={google} disabled={busy} className='bg-white border border-neutral-300 text-black px-5 py-3 rounded-xl font-semibold w-full disabled:opacity-50 flex items-center justify-center gap-3'>
+ <svg width='20' height='20' viewBox='0 0 48 48' aria-hidden='true'><path fill='#FFC107' d='M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z'/><path fill='#FF3D00' d='M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z'/><path fill='#4CAF50' d='M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z'/><path fill='#1976D2' d='M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z'/></svg>
+ {busy?'Opening Google…':'Continue with Google'}</button>
+ {msg&&<p className='text-sm bg-white border border-neutral-200 rounded-xl p-3'>{msg}</p>}</div>}
 export function WithdrawForm(){
  const [amount,setAmount]=useState(1000);const [msg,setMsg]=useState('');
  let calc:any=null;try{calc=calculateWithdrawal(amount,9)}catch{}

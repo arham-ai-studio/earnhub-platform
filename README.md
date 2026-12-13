@@ -3,11 +3,11 @@
 All-in-one earning platform + advertiser marketplace. Premium white/black UI.
 Stack: Next.js (App Router) + TypeScript + Tailwind CSS + Supabase (Auth/Postgres/Storage) + Vercel-ready.
 
-> Status: LIVE on Vercel (production, free Hobby): https://earnhub-platform-earnhub3.vercel.app — verified 2026-12-13 (homepage + /register + /marketplace 200, Monetag API enabled:false). Supabase project exists (ref lczklhamtikdgzeswrca) but SQL migration + anon/service keys into Vercel env are still pending, so auth/data run in demo mode until then. GitHub push pending (Muse GitHub App cannot create repos — Boss must create/select repo). Monetag approval pending; Watch Ads disabled. No fake earnings are claimed.
+> Status: LIVE on Vercel (production, free Hobby): https://earnhub-platform-earnhub3.vercel.app — verified 2026-12-13 (homepage + /register + /marketplace 200, Monetag API enabled:false). Supabase project exists (ref lczklhamtikdgzeswrca) but SQL migration + anon/service keys into Vercel env are still pending, so auth/data run in demo mode until then. GitHub repo https://github.com/arham-ai-studio/earnhub-platform (code pushed). Auth is Continue with Google only (Boss order 2026-12-13); Google provider setup in Supabase still pending. Monetag approval pending; Watch Ads disabled. No fake earnings are claimed.
 
 ## Completed features
 - Public pages: Home ("Turn Your Time Into Rewards"), About, How It Works, Advertise, Contact, FAQ, Login, Register, Forgot/Reset password, Privacy, Terms, Refund, Marketplace.
-- Auth structure: Supabase email/password, email verification, forgot/reset, logout, protected routes (middleware), profile, roles user/advertiser/admin. Client-provided roles/balances are never trusted; admin role can only be set in DB.
+- Auth: **Continue with Google only** (Supabase Google OAuth, `/auth/callback` code exchange via @supabase/ssr cookie session). No email/password signup or login UI; forgot/reset pages explain Google-only sign-in. Logout, protected routes (middleware), profile, roles user/advertiser/admin. Client-provided roles/balances are never trusted; admin role can only be set in DB.
 - User dashboard: Overview stats, Earn Money, Watch Ads (disabled module), Sponsored Tasks + proof submit, Daily Tasks, Referrals (unique code/link, self-referral blocked), Wallet, Withdraw, Transactions, Profile, Support.
 - Advertiser: business profile, create campaign (title/description/image/budget/reward/limit/deadline), approval flow, statuses draft/pending_approval/awaiting_funding/active/paused/completed/rejected, fund-before-activation guard in SQL, submissions, payments.
 - Marketplace: campaign cards with reward/slots/deadline, proof submission, submission statuses, duplicate prevention (unique constraint + API check), only approved submissions reward.
@@ -46,12 +46,12 @@ See `.env.example`:
 ## Supabase setup
 1. Create a free project at supabase.com.
 2. SQL Editor → paste `supabase/migrations/0001_init.sql` → Run. (Or Supabase CLI: `supabase db push`.)
-3. Authentication → enable Email provider, email confirmation ON. Add site URL + redirect URLs (`/login`, `/reset-password`) for local and production domains.
+3. Authentication → Providers → enable **Google** (only provider used). Create a Google Cloud OAuth 2.0 Web client and paste its Client ID + Secret into Supabase Google provider settings. In Google Cloud, authorized redirect URI must be: `https://lczklhamtikdgzeswrca.supabase.co/auth/v1/callback`. In Supabase Authentication → URL Configuration: Site URL `https://earnhub-platform-earnhub3.vercel.app`, redirect URLs `https://earnhub-platform-earnhub3.vercel.app/auth/callback` and `http://localhost:3000/auth/callback`.
 4. Storage: create a public bucket `campaign-images` if advertiser image uploads are needed (image URL field works without it).
 5. Copy Project URL + anon key + service_role key into `.env.local` / Vercel env vars.
 
 ## Admin setup
-Register normally, then in Supabase SQL editor promote yourself (only you can do this):
+Continue with Google once to create your account, then in Supabase SQL editor promote yourself (only you can do this):
 ```sql
 update public.profiles set role='admin' where email='YOUR_EMAIL';
 ```
@@ -77,7 +77,7 @@ Never commit `.env.local` or secret keys (`.gitignore` already excludes them).
 - [ ] Supabase migration run + auth redirect URLs updated with production domain.
 - [ ] Admin user promoted in DB.
 - [ ] Monetag verified + approval confirmed before enabling.
-- [ ] Test register → verify email → login → campaign → submission → approval → wallet → withdrawal request → admin completion with reference.
+- [ ] Test Continue with Google → dashboard → campaign → submission → approval → wallet → withdrawal request → admin completion with reference.
 - [ ] Attach custom domain when ready (optional, paid).
 
 ## Testing
