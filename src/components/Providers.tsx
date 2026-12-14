@@ -17,6 +17,6 @@ export default function Providers({children}:{children:any}){
  return <Ctx.Provider value={{lang,setLang:setLangState,theme,setTheme:setThemeState,t}}>{children}</Ctx.Provider>}
 export function Toggles(){const {lang,setLang,theme,setTheme,t}=useApp();
  return <div className='flex items-center gap-2'>
- <button aria-label='Language' onClick={()=>setLang(lang==='en'?'ur':'en')} className='border border-neutral-300 rounded-lg px-3 py-2 text-sm font-bold bg-white'>{lang==='en'?'اردو':'English'}</button>
- <button aria-label='Theme' onClick={()=>setTheme(theme==='dark'?'light':'dark')} className='border border-neutral-300 rounded-lg px-3 py-2 text-sm font-bold bg-white'>{theme==='dark'?'☀ '+t('light'):'🌙 '+t('dark')}</button>
+ <button aria-label='Language' onClick={()=>setLang(lang==='en'?'ur':'en')} className='border border-neutral-300 rounded-lg px-3 py-2.5 min-h-[44px] text-sm font-bold bg-white'>{lang==='en'?'اردو':'English'}</button>
+ <button aria-label='Theme' onClick={()=>setTheme(theme==='dark'?'light':'dark')} className='border border-neutral-300 rounded-lg px-3 py-2.5 min-h-[44px] text-sm font-bold bg-white'>{theme==='dark'?'☀ '+t('light'):'🌙 '+t('dark')}</button>
  </div>}

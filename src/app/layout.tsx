@@ -1,4 +1,8 @@
-import './globals.css';import type {Metadata} from 'next';import Providers from '@/components/Providers';
-export const metadata:Metadata={title:'EarnHub — Submit Videos, Earn Per Hour',description:'Submit your own original videos for AI training and earn in PKR per approved hour.'};
+import './globals.css';import type {Metadata,Viewport} from 'next';import Providers from '@/components/Providers';
+const SITE=process.env.NEXT_PUBLIC_SITE_URL||'https://earnhub-platform-earnhub3.vercel.app';
+const title='EarnHub — Submit Videos, Earn Per Hour in PKR';
+const description='Submit your own original videos for AI training and earn in PKR per approved hour. Example: Rs. 560 to Rs. 1,400 per approved hour. Payment only after buyer approval — no guaranteed income.';
+export const metadata:Metadata={metadataBase:new URL(SITE),title:{default:title,template:'%s | EarnHub'},description,keywords:['earn money online Pakistan','sell videos for AI training','video tasks','earn per hour PKR','EarnHub'],alternates:{canonical:'/'},icons:{icon:'/icon.svg',shortcut:'/icon.svg',apple:'/icon.svg'},openGraph:{type:'website',siteName:'EarnHub',title,description,url:SITE,locale:'en_PK',images:[{url:'/og-image.svg',width:1200,height:630,alt:'EarnHub — Submit Videos, Earn Per Hour'}]},twitter:{card:'summary_large_image',title,description,images:['/og-image.svg']},robots:{index:true,follow:true}};
+export const viewport:Viewport={width:'device-width',initialScale:1,themeColor:'#16a34a'};
 const init=`try{var t=localStorage.getItem('earnhub-theme');if(t==='dark')document.documentElement.classList.add('dark');var l=localStorage.getItem('earnhub-lang');if(l==='ur'){document.documentElement.lang='ur';document.documentElement.dir='rtl'}}catch(e){}`;
 export default function RootLayout({children}:{children:any}){return <html lang='en' suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:init}}/></head><body><Providers>{children}</Providers></body></html>}

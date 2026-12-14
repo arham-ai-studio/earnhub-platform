@@ -23,3 +23,7 @@ describe('wallet calc',()=>{
 describe('roles',()=>{
  it('admin guard',()=>{expect(canAccessAdmin('admin')).toBe(true);expect(canAccessAdmin('user')).toBe(false)});
 });
+import {submitCriteria} from '@/lib/criteria';
+describe('100% submit criteria',()=>{
+ it('has 8 mandatory criteria incl earning condition',()=>{expect(submitCriteria.length).toBe(8);expect(submitCriteria.map(c=>c.id)).toContain('earning');expect(submitCriteria.every(c=>c.en&&c.ur)).toBe(true)});
+});

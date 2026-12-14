@@ -1,1 +1,1 @@
-export default function Loading(){return <div className='p-10 text-center font-semibold'>Loading EarnHub…</div>}
+export default function Loading(){return <div className='max-w-7xl mx-auto px-4 py-14' aria-busy='true'><p className='font-bold text-lg'>Loading EarnHub…</p><div className='grid md:grid-cols-3 gap-4 mt-6'>{[1,2,3].map(i=><div key={i} className='h-40 rounded-2xl bg-neutral-100 animate-pulse'/>)}</div></div>}

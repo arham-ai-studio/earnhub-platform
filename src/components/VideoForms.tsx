@@ -1,26 +1,31 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {supabaseBrowser} from '@/lib/supabase';
-import {videoTasks,userRateRsPerHour,fmtRs} from '@/lib/video';import {useApp,taskTitle} from '@/components/Providers';
-const input='w-full border border-neutral-300 rounded-xl px-4 py-3 bg-white';
-const btn='bg-black text-white px-5 py-3 rounded-xl font-semibold w-full disabled:opacity-50';
+import {videoTasks,userRateRsPerHour,fmtRs} from '@/lib/video';import {useApp,taskTitle} from '@/components/Providers';import {submitCriteria,CRITERIA_VERSION} from '@/lib/criteria';
+const input='w-full border border-neutral-300 rounded-xl px-4 py-3.5 bg-white text-base min-h-[52px]';
+const btn='bg-black text-white px-5 py-4 rounded-xl font-bold w-full min-h-[56px] text-base disabled:opacity-40 disabled:cursor-not-allowed';
 async function authHeaders():Promise<Record<string,string>>{const sb=supabaseBrowser();if(!sb)return{};const {data}=await sb.auth.getSession();const t=data.session?.access_token;return t?{Authorization:'Bearer '+t}:{}}
 export function VideoSubmitForm(){const {t,lang}=useApp();
- const [msg,setMsg]=useState('');const [busy,setBusy]=useState(false);const [slug,setSlug]=useState(videoTasks[0].slug);
+ const [msg,setMsg]=useState('');const [busy,setBusy]=useState(false);const [slug,setSlug]=useState(videoTasks[0].slug);const [checked,setChecked]=useState<Record<string,boolean>>({});const allChecked=submitCriteria.every(c=>checked[c.id]);const checkedCount=submitCriteria.filter(c=>checked[c.id]).length;
  useEffect(()=>{const q=new URLSearchParams(window.location.search).get('task');if(q&&videoTasks.some(t=>t.slug===q))setSlug(q)},[]);
  const task=videoTasks.find(t=>t.slug===slug)||videoTasks[0];
- return <div className='grid lg:grid-cols-[1fr_320px] gap-6 items-start'><form className='grid gap-4 bg-white border border-neutral-200 rounded-2xl p-5 md:p-6' onSubmit={async e=>{e.preventDefault();setBusy(true);const fd=new FormData(e.target as any);const body:any={};fd.forEach((v,k)=>body[k]=v);body.consent=fd.get('consent')==='on';
+ return <div className='grid lg:grid-cols-[1fr_320px] gap-6 items-start'><form className='grid gap-4 bg-white border border-neutral-200 rounded-2xl p-5 md:p-6' onSubmit={async e=>{e.preventDefault();setBusy(true);const fd=new FormData(e.target as any);const body:any={};fd.forEach((v,k)=>body[k]=v);body.consent=allChecked;body.criteriaConfirmed=allChecked;body.criteriaVersion=CRITERIA_VERSION;body.criteriaChecked=submitCriteria.filter(c=>checked[c.id]).map(c=>c.id);
   const r=await fetch('/api/video-submissions',{method:'POST',headers:{'Content-Type':'application/json',...(await authHeaders())},body:JSON.stringify(body)});
-  const d=await r.json().catch(()=>({}));setBusy(false);setMsg(d.error||d.message||'Submitted.');if(r.ok)(e.target as any).reset();}}>
+  const d=await r.json().catch(()=>({}));setBusy(false);setMsg(d.error||d.message||'Submitted.');if(r.ok){(e.target as any).reset();setChecked({});}}}>
   <label className='font-semibold'>{t('selectTask')}<select name='taskSlug' value={slug} onChange={e=>setSlug(e.target.value)} className={input}>{videoTasks.map(task=><option key={task.slug} value={task.slug}>{taskTitle(lang,task.slug,task.title)} — {fmtRs(userRateRsPerHour(task))} {t('perApprovedHour')}</option>)}</select></label>
   <label className='font-semibold'>{t('videoLink')}<input name='videoUrl' type='url' required placeholder='https://...' className={input}/></label>
   <div className='grid sm:grid-cols-2 gap-4'>
    <label className='font-semibold'>{t('duration')}<input name='durationMinutes' type='number' min='1' step='0.1' required className={input}/></label>
-   <label className='font-semibold'>{t('resolution')}<select name='resolution' className={input}><option>1080p</option><option>1440p</option><option>4K</option><option>720p (may be rejected)</option></select></label>
+   <label className='font-semibold'>{t('resolution')}<select name='resolution' className={input}><option>1080p</option><option>1440p</option><option>4K</option></select></label>
   </div>
   <label className='font-semibold'>{t('description')}<textarea name='description' rows={3} placeholder='What activity is in the video?' className={input}/></label>
-  <label className='flex gap-3 items-start bg-neutral-50 border border-neutral-200 rounded-xl p-4 text-sm'><input name='consent' type='checkbox' required className='mt-1'/><span>I confirm this is my own original footage (or I have written permission and rights to license it), everyone filmed has consented, and I grant EarnHub a license to submit this footage to AI training buyers for AI training use. I understand I am paid only for approved hours, payment can take 30–60 days or longer, and income is not guaranteed.</span></label>
-  <button disabled={busy} className={btn}>{busy?'…':t('submitVideo')}</button>
+  <fieldset className='bg-neutral-50 border border-neutral-200 rounded-2xl p-4 md:p-5'>
+   <legend className='font-extrabold text-base px-1'>{lang==='ur'?'100% شرائط — سب پر نشان لگائیں':'100% Criteria — tick ALL'} <span className='text-green-700'>({checkedCount}/{submitCriteria.length})</span></legend>
+   <p className='text-sm text-neutral-600 mb-3'>{lang==='ur'?'کمائی صرف تب جب شرائط 100% پوری ہوں اور خریدار منظور کرے۔':'Earning only if criteria are 100% met AND a buyer approves/licenses. Payment after approval.'}</p>
+   <div className='grid gap-2'>{submitCriteria.map(c=><label key={c.id} className='flex gap-3 items-start bg-white border border-neutral-200 rounded-xl p-3.5 text-sm min-h-[52px] cursor-pointer'><input type='checkbox' checked={!!checked[c.id]} onChange={e=>setChecked(s=>({...s,[c.id]:e.target.checked}))} className='mt-0.5 w-6 h-6 shrink-0 accent-green-600'/><span>{lang==='ur'?c.ur:c.en}</span></label>)}</div>
+   {!allChecked&&<p className='text-sm font-semibold text-neutral-600 mt-3'>{lang==='ur'?'جمع کروانے کے لیے تمام شرائط پر نشان لگائیں۔':'Tick every criterion to enable submit.'}</p>}
+  </fieldset>
+  <button disabled={busy||!allChecked} className={btn}>{busy?'…':t('submitVideo')}</button>
   {msg&&<p className='text-sm border rounded-xl p-3 bg-neutral-50'>{msg}</p>}</form>
   <aside className='bg-neutral-50 border border-neutral-200 rounded-2xl p-5'>
    <h3 className='font-extrabold text-lg'>{t('earningsSummary')}</h3>

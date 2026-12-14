@@ -2,10 +2,10 @@
 import Link from 'next/link';import {Logo} from '@/components/ui';import {Toggles,useApp} from '@/components/Providers';
 export default function PublicShell({children}:{children:any}){const {t}=useApp();
  return <div className='min-h-screen bg-white text-black flex flex-col'>
- <header className='border-b border-neutral-200 sticky top-0 bg-white/95 backdrop-blur z-20 shadow-[0_1px_12px_rgba(0,0,0,0.04)]'><div className='max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4'>
+ <header className='border-b border-neutral-200 sticky top-0 bg-white/95 backdrop-blur z-20 shadow-[0_1px_12px_rgba(0,0,0,0.04)]'><div className='max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2'>
  <Link href='/'><Logo/></Link>
- <nav className='hidden md:flex gap-8 text-base font-medium'><Link href='/dashboard/tasks'>{t('videoTasks')}</Link><Link href='/how-it-works'>{t('howItWorks')}</Link><Link href='/faq'>{t('faq')}</Link></nav>
- <div className='flex items-center gap-2'><Toggles/><Link href='/login' className='px-3 py-2 font-semibold'>{t('login')}</Link><Link href='/register' className='bg-black text-white px-5 py-3 rounded-xl font-bold'>{t('getStarted')}</Link></div></div></header>
+ <nav className='order-3 w-full md:order-none md:w-auto flex gap-5 md:gap-8 text-base font-medium overflow-x-auto'><Link href='/dashboard/tasks'>{t('videoTasks')}</Link><Link href='/how-it-works'>{t('howItWorks')}</Link><Link href='/faq'>{t('faq')}</Link></nav>
+ <div className='flex items-center gap-2'><Toggles/><Link href='/login' className='px-3 py-3 min-h-[44px] inline-flex items-center font-semibold'>{t('login')}</Link><Link href='/register' className='bg-black text-white px-4 sm:px-5 py-3 min-h-[44px] inline-flex items-center rounded-xl font-bold'>{t('getStarted')}</Link></div></div></header>
  <main className='flex-1 w-full'>{children}</main>
  <footer className='bg-black text-white mt-16'><div className='max-w-7xl mx-auto px-4 py-12 grid md:grid-cols-4 gap-8'>
   <div><p className='font-extrabold text-xl'>EarnHub</p><p className='text-neutral-400 text-sm mt-2'>{t('footerText')}</p></div>
