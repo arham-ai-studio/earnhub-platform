@@ -1,34 +1,33 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {supabaseBrowser} from '@/lib/supabase';
-import {videoTasks,buyerRateRsPerHour,userRateRsPerHour,fmtRs} from '@/lib/video';
+import {videoTasks,userRateRsPerHour,fmtRs} from '@/lib/video';import {useApp,taskTitle} from '@/components/Providers';
 const input='w-full border border-neutral-300 rounded-xl px-4 py-3 bg-white';
 const btn='bg-black text-white px-5 py-3 rounded-xl font-semibold w-full disabled:opacity-50';
 async function authHeaders():Promise<Record<string,string>>{const sb=supabaseBrowser();if(!sb)return{};const {data}=await sb.auth.getSession();const t=data.session?.access_token;return t?{Authorization:'Bearer '+t}:{}}
-export function VideoSubmitForm(){
+export function VideoSubmitForm(){const {t,lang}=useApp();
  const [msg,setMsg]=useState('');const [busy,setBusy]=useState(false);const [slug,setSlug]=useState(videoTasks[0].slug);
  useEffect(()=>{const q=new URLSearchParams(window.location.search).get('task');if(q&&videoTasks.some(t=>t.slug===q))setSlug(q)},[]);
  const task=videoTasks.find(t=>t.slug===slug)||videoTasks[0];
  return <div className='grid lg:grid-cols-[1fr_320px] gap-6 items-start'><form className='grid gap-4 bg-white border border-neutral-200 rounded-2xl p-5 md:p-6' onSubmit={async e=>{e.preventDefault();setBusy(true);const fd=new FormData(e.target as any);const body:any={};fd.forEach((v,k)=>body[k]=v);body.consent=fd.get('consent')==='on';
   const r=await fetch('/api/video-submissions',{method:'POST',headers:{'Content-Type':'application/json',...(await authHeaders())},body:JSON.stringify(body)});
   const d=await r.json().catch(()=>({}));setBusy(false);setMsg(d.error||d.message||'Submitted.');if(r.ok)(e.target as any).reset();}}>
-  <label className='font-semibold'>Select task<select name='taskSlug' value={slug} onChange={e=>setSlug(e.target.value)} className={input}>{videoTasks.map(t=><option key={t.slug} value={t.slug}>{t.title} — you get {fmtRs(userRateRsPerHour(t))}/approved hour (example)</option>)}</select></label>
-  <label className='font-semibold'>Video link (Google Drive / YouTube unlisted / Dropbox)<input name='videoUrl' type='url' required placeholder='https://...' className={input}/></label>
+  <label className='font-semibold'>{t('selectTask')}<select name='taskSlug' value={slug} onChange={e=>setSlug(e.target.value)} className={input}>{videoTasks.map(task=><option key={task.slug} value={task.slug}>{taskTitle(lang,task.slug,task.title)} — {fmtRs(userRateRsPerHour(task))} {t('perApprovedHour')}</option>)}</select></label>
+  <label className='font-semibold'>{t('videoLink')}<input name='videoUrl' type='url' required placeholder='https://...' className={input}/></label>
   <div className='grid sm:grid-cols-2 gap-4'>
-   <label className='font-semibold'>Duration (minutes)<input name='durationMinutes' type='number' min='1' step='0.1' required className={input}/></label>
-   <label className='font-semibold'>Resolution<select name='resolution' className={input}><option>1080p</option><option>1440p</option><option>4K</option><option>720p (may be rejected)</option></select></label>
+   <label className='font-semibold'>{t('duration')}<input name='durationMinutes' type='number' min='1' step='0.1' required className={input}/></label>
+   <label className='font-semibold'>{t('resolution')}<select name='resolution' className={input}><option>1080p</option><option>1440p</option><option>4K</option><option>720p (may be rejected)</option></select></label>
   </div>
-  <label className='font-semibold'>Description<textarea name='description' rows={3} placeholder='What activity is in the video?' className={input}/></label>
-  <label className='flex gap-3 items-start bg-neutral-50 border border-neutral-200 rounded-xl p-4 text-sm'><input name='consent' type='checkbox' required className='mt-1'/><span>I confirm this is my own original footage (or I have written permission and rights to license it), everyone filmed has consented, and I grant EarnHub a license to submit this footage to AI training buyers for AI training use. I understand I am paid 50% of the buyer price only for buyer-approved hours, payment can take 30–60 days or longer, and income is not guaranteed.</span></label>
-  <button disabled={busy} className={btn}>{busy?'Submitting…':'Submit Video'}</button>
+  <label className='font-semibold'>{t('description')}<textarea name='description' rows={3} placeholder='What activity is in the video?' className={input}/></label>
+  <label className='flex gap-3 items-start bg-neutral-50 border border-neutral-200 rounded-xl p-4 text-sm'><input name='consent' type='checkbox' required className='mt-1'/><span>I confirm this is my own original footage (or I have written permission and rights to license it), everyone filmed has consented, and I grant EarnHub a license to submit this footage to AI training buyers for AI training use. I understand I am paid only for approved hours, payment can take 30–60 days or longer, and income is not guaranteed.</span></label>
+  <button disabled={busy} className={btn}>{busy?'…':t('submitVideo')}</button>
   {msg&&<p className='text-sm border rounded-xl p-3 bg-neutral-50'>{msg}</p>}</form>
   <aside className='bg-neutral-50 border border-neutral-200 rounded-2xl p-5'>
-   <h3 className='font-extrabold text-lg'>Earnings Summary</h3>
+   <h3 className='font-extrabold text-lg'>{t('earningsSummary')}</h3>
    <div className='grid gap-3 mt-4 text-sm'>
-    <p className='flex justify-between'><span className='text-neutral-500'>Buyer price (example)</span><b>{fmtRs(buyerRateRsPerHour(task))}/hr</b></p>
-    <p className='flex justify-between'><span className='text-neutral-500'>Your share</span><b>50%</b></p>
-    <p className='flex justify-between border-t border-neutral-200 pt-3'><span className='text-neutral-500'>You get</span><b className='text-green-700'>{fmtRs(userRateRsPerHour(task))} per approved hour</b></p>
-    <p className='text-neutral-500'>Payment after buyer approval. No buyer or rate is confirmed yet; rates are examples (approx, at Rs. 280 per dollar) and income is not guaranteed.</p>
+    <p className='flex justify-between'><span className='text-neutral-500'>{t('yourShare')}</span><b>50%</b></p>
+    <p className='flex justify-between border-t border-neutral-200 pt-3'><span className='text-neutral-500'>{t('youGet')}</span><b className='text-green-700'>{fmtRs(userRateRsPerHour(task))} {t('perApprovedHour')}</b></p>
+    <p className='text-neutral-500'>Payment after approval. No rate is confirmed yet; this is an example and income is not guaranteed.</p>
    </div></aside></div>}
 export function MySubmissions(){
  const [rows,setRows]=useState<any[]|null>(null);const [msg,setMsg]=useState('');
