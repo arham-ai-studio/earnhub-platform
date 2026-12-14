@@ -1,9 +1,7 @@
-export const sampleCampaigns=[
- {id:'sample-1',title:'Sample: App feedback task',advertiser:'Sample Advertiser',description:'Demo card only. Real campaigns appear here after advertiser funding and admin approval.',reward:50,slots:100,deadline:'2026-12-31',status:'active'},
- {id:'sample-2',title:'Sample: Website review task',advertiser:'Sample Advertiser',description:'Demo card only. Submit proof, admin reviews, only approved submissions are rewarded.',reward:80,slots:50,deadline:'2026-12-31',status:'active'},
- {id:'sample-3',title:'Sample: Survey task',advertiser:'Sample Advertiser',description:'Demo card only. No real reward is promised for sample campaigns.',reward:30,slots:200,deadline:'2026-12-31',status:'active'}];
 export const faqs=[
- ['Is EarnHub free to join?','Yes. Registration is free. Rewards come only from funded, approved campaigns and approved tasks.'],
- ['How do withdrawals work?','Request a withdrawal via JazzCash, Easypaisa or Bank Transfer. A configurable 9% fee is shown before you confirm. Example: Rs. 1,000 requested, Rs. 90 fee, Rs. 910 net.'],
- ['When is Watch Ads enabled?','Only after Monetag confirms in writing that an incentivized format is approved for this site. Ordinary display ads are never paid-to-view and clicks are never rewarded.'],
- ['How do advertisers start?','Create a campaign, submit it for approval, fund it, and only then can it become active. Unfunded campaigns never go live.']];
+ ['How does EarnHub work now?','EarnHub has one earning method: submit your own original videos for AI training. We forward approved footage to AI training buyers. You are paid per approved hour, not per submitted video.'],
+ ['How much do I earn?','You receive 50% of the buyer price for your approved hours. Example only: if a buyer pays $4 per approved hour, you receive $2 per approved hour. If a buyer pays $10, you receive $5. Rates vary by buyer and footage type and are not guaranteed.'],
+ ['When do I get paid?','Only after a buyer approves/uses your footage and pays us. This can take 30-60 days or longer. Submitted or rejected footage earns nothing.'],
+ ['What videos are accepted?','Your own original footage, 1080p or higher, real activities. No copyrighted videos, no downloaded videos, and no other people\'s videos without their written permission.'],
+ ['How do withdrawals work?','Approved earnings go to your EarnHub wallet. Withdraw via JazzCash, Easypaisa or Bank Transfer. A 9% fee is shown before you confirm. Example: Rs. 1,000 requested, Rs. 90 fee, Rs. 910 net.'],
+ ['Is income guaranteed?','No. Buyer demand, approval and rates change. EarnHub never promises guaranteed income.']];

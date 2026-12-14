@@ -1,14 +1,23 @@
-import PublicShell from '@/components/PublicShell';import {Card,Btn} from '@/components/ui';import {faqs} from '@/lib/demo';
-const methods=[['Sponsored Tasks','Complete funded advertiser tasks and submit proof for review.'],['Daily Tasks','Admin-created daily tasks with clear rewards and eligibility.'],['Referrals','Invite friends with your unique link and track verified referrals.'],['Watch Ads','Coming only after Monetag approves an incentivized format in writing.']];
+import PublicShell from '@/components/PublicShell';import {Card,Btn} from '@/components/ui';import {faqs} from '@/lib/demo';import {videoTasks,userRateUsdPerHour,estimateRs} from '@/lib/video';
 export default function Home(){return <PublicShell>
 <section className='max-w-7xl mx-auto px-4 pt-16 pb-12 text-center'>
-<span className='border border-neutral-300 rounded-full px-4 py-1 text-sm'>All-in-one earning platform</span>
-<h1 className='text-5xl md:text-7xl font-extrabold mt-6'>Turn Your Time Into Rewards</h1>
-<p className='text-lg text-neutral-600 max-w-2xl mx-auto mt-5'>Complete tasks, explore sponsored opportunities, invite friends, and earn rewards with EarnHub.</p>
-<div className='flex justify-center gap-3 mt-8'><Btn href='/register'>Get Started</Btn><Btn href='/login' outline>Login</Btn></div></section>
-<section className='max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-4'>{methods.map(([t,d])=><Card key={t}><h3 className='font-bold text-xl'>{t}</h3><p className='text-neutral-600 mt-2 text-sm'>{d}</p></Card>)}</section>
+<span className='border border-neutral-300 rounded-full px-4 py-1 text-sm'>AI training video submissions</span>
+<h1 className='text-5xl md:text-7xl font-extrabold mt-6'>Submit Videos, Earn Per Hour</h1>
+<p className='text-lg text-neutral-600 max-w-2xl mx-auto mt-5'>Film your real everyday activities, submit your own original videos, and earn 50% of the buyer price for every hour an AI training buyer approves.</p>
+<div className='flex justify-center gap-3 mt-8'><Btn href='/register'>Get Started</Btn><Btn href='/dashboard/tasks' outline>See Video Tasks</Btn></div>
+<p className='text-sm text-neutral-500 mt-4'>Example only: buyer pays $4 per approved hour → you receive $2. Buyer pays $10 → you receive $5. Rates are not guaranteed.</p></section>
+<section className='max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-4'>{videoTasks.slice(0,3).map(t=><Card key={t.slug}><h3 className='font-bold text-xl'>{t.title}</h3><p className='text-neutral-600 mt-2 text-sm'>{t.description}</p><p className='mt-3 font-semibold'>Buyer example ${t.buyerRateUsdPerHour}/approved hour</p><p className='text-green-700 font-bold'>You receive ${userRateUsdPerHour(t.buyerRateUsdPerHour)}/approved hour <span className='text-neutral-500 font-normal'>(approx Rs. {estimateRs(userRateUsdPerHour(t.buyerRateUsdPerHour)).toLocaleString()}, estimate)</span></p></Card>)}</section>
 <section className='bg-neutral-50 border-y border-neutral-200 mt-16 py-14'><div className='max-w-7xl mx-auto px-4'><h2 className='text-3xl font-extrabold text-center'>How It Works</h2>
-<div className='grid md:grid-cols-3 gap-4 mt-8'>{[['01','Create Account','Continue with Google — no password needed.'],['02','Complete Tasks','Pick funded tasks and submit proof.'],['03','Earn & Withdraw','Approved rewards go to your wallet. Withdraw via JazzCash, Easypaisa or bank.']].map(([n,t,d])=><Card key={n} className='bg-white'><span className='bg-black text-white rounded-full px-3 py-1 font-bold'>{n}</span><h3 className='font-bold text-xl mt-4'>{t}</h3><p className='text-neutral-600 mt-2'>{d}</p></Card>)}</div></div></section>
-<section className='max-w-7xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-8 items-center'><div><p className='text-sm font-bold uppercase'>Advertise With Us</p><h2 className='text-4xl font-extrabold mt-2'>Grow With EarnHub Ads</h2><p className='text-neutral-600 mt-4'>Create a campaign, set your budget and reward per completed task, fund it, and pay only for approved completions. Campaigns go live only after funding and admin approval.</p><div className='mt-6'><Btn href='/advertise'>Launch a Campaign</Btn></div></div>
+<div className='grid md:grid-cols-4 gap-4 mt-8'>{[['01','Create Account','Continue with Google — no password needed.'],['02','Pick a Video Task','Choose a task buyers want: chores, cooking, trade work, everyday footage.'],['03','Submit Your Video','Upload your video to Drive/YouTube (unlisted) and send us the link with your consent.'],['04','Buyer Approves, You Earn','We forward footage to AI training buyers. You get 50% of the buyer price per approved hour, credited to your wallet.']].map(([n,t,d])=><Card key={n} className='bg-white'><span className='bg-black text-white rounded-full px-3 py-1 font-bold'>{n}</span><h3 className='font-bold text-xl mt-4'>{t}</h3><p className='text-neutral-600 mt-2'>{d}</p></Card>)}</div>
+<p className='text-center text-neutral-600 mt-6'>Payment comes only after buyer approval and payment to us. This can take 30–60 days or longer. Rejected or unused footage earns nothing.</p></div></section>
+<section className='max-w-7xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-8'>
+<div><h2 className='text-3xl font-extrabold'>Video Requirements</h2><ul className='mt-4 grid gap-2 text-neutral-700 list-disc pl-5'>
+<li>Your own original footage only — you must own the rights.</li>
+<li>1080p or higher, steady camera, real activity, no acting.</li>
+<li>Written consent/license from you to submit the footage to AI training buyers.</li>
+<li>No copyrighted or downloaded videos.</li>
+<li>No other people&apos;s videos, and no filming other people without their permission.</li>
+<li>No unsafe, illegal or staged-dangerous activity.</li></ul>
+<div className='mt-6'><Btn href='/dashboard/submit'>Submit a Video</Btn></div></div>
 <div><h2 className='text-2xl font-extrabold mb-4'>Frequently Asked Questions</h2><div className='grid gap-3'>{faqs.map(([q,a])=><Card key={q}><h3 className='font-bold'>{q}</h3><p className='text-neutral-600 text-sm mt-1'>{a}</p></Card>)}</div></div></section>
 </PublicShell>}

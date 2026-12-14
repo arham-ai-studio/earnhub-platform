@@ -1,0 +1,2 @@
+import DashboardShell from '@/components/DashboardShell';import {Title,Btn} from '@/components/ui';import {MySubmissions} from '@/components/VideoForms';
+export default function Page(){return <DashboardShell kind="user"><Title title="My Submissions" sub="Pending, approved and rejected video submissions. Approved hours show your 50% share."/><MySubmissions/><div className='mt-6'><Btn href='/dashboard/submit'>Submit Another Video</Btn></div></DashboardShell>}

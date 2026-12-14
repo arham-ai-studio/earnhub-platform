@@ -8,8 +8,7 @@ export function AuthForm({mode}:{mode:'login'|'register'|'forgot'|'reset'}){
  const [msg,setMsg]=useState('');const [busy,setBusy]=useState(false);
  async function google(){setBusy(true);const sb=supabaseBrowser();
   if(!sb){setMsg('Google sign-in setup pending: Supabase keys are not connected yet. Please try again soon.');setBusy(false);return}
-  const role=new URLSearchParams(location.search).get('role');
-  const cb=location.origin+'/auth/callback'+(role==='advertiser'?'?role=advertiser':'');
+  const cb=location.origin+'/auth/callback';
   const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:cb,queryParams:{prompt:'select_account'}}});
   if(error){setMsg(error.message||'Google sign-in could not start.');setBusy(false)}}
  return <div className='grid gap-4 max-w-md mx-auto bg-neutral-50 border border-neutral-200 rounded-2xl p-6'>
