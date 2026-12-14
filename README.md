@@ -45,4 +45,4 @@ npm run build
 ## Pending
 1. Run `0002_video.sql` in Supabase SQL editor.
 2. Boss Google login test → admin promotion in DB.
-3. Buyer platforms (Newsflare/Dovra etc.) signup + task/payout/Pakistan verification in progress — actual buyer rates replace example rates after confirmation.
+3. Buyer check: Newsflare AI requires 18+ and filmed-by-you footage (no agency/third-party); Dovra excludes Pakistan (Latin America only). No buyer/rate confirmed yet — copy is waitlist-style, tasks are target categories, 50% applies if/when footage is licensed.
