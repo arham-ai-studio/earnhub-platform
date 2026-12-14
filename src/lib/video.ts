@@ -53,3 +53,6 @@ export function userRateUsdPerHour(buyerRateUsdPerHour: number) {
 export function estimateRs(usd: number) {
   return Math.round(usd * USD_PKR_ESTIMATE);
 }
+export const buyerRateRsPerHour=(t:VideoTask)=>estimateRs(t.buyerRateUsdPerHour);
+export const userRateRsPerHour=(t:VideoTask)=>estimateRs(userRateUsdPerHour(t.buyerRateUsdPerHour));
+export const fmtRs=(n:number)=>'Rs. '+Math.round(n).toLocaleString('en-PK');

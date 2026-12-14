@@ -1,13 +1,20 @@
-import Link from 'next/link';
+'use client';
+import Link from 'next/link';import {usePathname} from 'next/navigation';import {Logo} from '@/components/ui';
 const menus:any={
- user:[['Overview','/dashboard'],['Video Tasks','/dashboard/tasks'],['Submit Video','/dashboard/submit'],['My Submissions','/dashboard/submissions'],['My Wallet','/dashboard/wallet'],['Withdraw','/dashboard/withdraw'],['Transactions','/dashboard/transactions'],['Profile','/dashboard/profile'],['Support','/dashboard/support']],
+ user:[['Overview','/dashboard'],['Video Tasks','/dashboard/tasks'],['Submit Video','/dashboard/submit'],['My Submissions','/dashboard/submissions'],['Wallet','/dashboard/wallet'],['Withdraw','/dashboard/withdraw'],['Transactions','/dashboard/transactions'],['Profile','/dashboard/profile'],['Support','/dashboard/support']],
  admin:[['Overview','/admin'],['Users','/admin/users'],['Video Submissions','/admin/submissions'],['Withdrawals','/admin/withdrawals'],['Revenue','/admin/revenue'],['Transactions','/admin/transactions'],['Support','/admin/support'],['Settings','/admin/settings'],['Audit Logs','/admin/audit']]};
 export default function DashboardShell({kind='user',children}:{kind?:string;children:any}){
- const items=menus[kind]||menus.user;
- return <div className='min-h-screen bg-white text-black md:flex'>
- <aside className='md:w-64 md:min-h-screen border-b md:border-b-0 md:border-r border-neutral-200 p-4 md:sticky md:top-0'>
- <Link href='/' className='font-extrabold text-2xl flex gap-2 items-center'><span className='bg-black text-white rounded-lg px-2 py-1 text-lg'>EH</span>EarnHub</Link>
- <p className='text-xs uppercase tracking-wide text-neutral-500 mt-1 mb-4'>{kind} dashboard</p>
- <nav className='flex md:grid gap-1 overflow-x-auto pb-2 md:pb-0'>{items.map(([l,h]:any)=><Link key={h} href={h} className='whitespace-nowrap px-3 py-2 rounded-lg hover:bg-black hover:text-white font-medium text-sm'>{l}</Link>)}</nav>
- <form action='/api/auth/logout' method='post' className='mt-4 hidden md:block'><button className='text-sm font-semibold border border-neutral-300 rounded-lg px-3 py-2 w-full'>Log out</button></form>
- </aside><main className='flex-1 max-w-6xl mx-auto w-full px-4 py-8'>{children}</main></div>}
+ const items=menus[kind]||menus.user;const path=usePathname();
+ return <div className='min-h-screen bg-white text-black'>
+ <header className='border-b border-neutral-200 sticky top-0 bg-white z-20'><div className='max-w-[1400px] mx-auto px-4 py-3 flex items-center justify-between gap-4'>
+  <Link href='/'><Logo/></Link>
+  <div className='flex items-center gap-3 text-sm'><span className='hidden sm:block text-neutral-600'>Balance: <b className='text-black'>Rs. 0</b></span><span className='bg-green-600 text-white font-bold rounded-full w-10 h-10 grid place-items-center'>EH</span></div>
+ </div></header>
+ <div className='max-w-[1400px] mx-auto md:flex'>
+ <aside className='md:w-64 shrink-0 border-b md:border-b-0 md:border-r border-neutral-200 p-4 md:min-h-[calc(100vh-65px)] md:sticky md:top-[65px]'>
+  <p className='text-xs uppercase tracking-wide text-neutral-500 mb-3 hidden md:block'>{kind} dashboard</p>
+  <nav className='flex md:grid gap-1 overflow-x-auto pb-2 md:pb-0'>{items.map(([l,h]:any)=>{
+   const active=path===h;
+   return <Link key={h} href={h} className={`whitespace-nowrap px-3 py-2.5 rounded-lg font-medium ${active?'bg-green-100 text-black font-bold border-l-4 border-green-600':'hover:bg-neutral-100 text-neutral-700'}`}>{l}</Link>})}</nav>
+  <form action='/api/auth/logout' method='post' className='mt-6 hidden md:block'><button className='text-sm font-semibold border border-neutral-300 rounded-lg px-3 py-2 w-full hover:bg-neutral-50'>Log out</button></form>
+ </aside><main className='flex-1 min-w-0 px-4 md:px-8 py-8'>{children}</main></div></div>}
